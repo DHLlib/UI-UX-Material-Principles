@@ -49,6 +49,7 @@ For a redesign, preserve product truth, business functionality, and necessary br
 
 Depending on the project, it can define:
 
+- Above-the-fold content budgets, copy reduction, and visual or interactive guidance
 - Color roles, light and dark themes, state layers, and contrast
 - Type scales, line heights, weights, measure, and CJK font fallbacks
 - Spacing scales, density, grids, panes, and shared alignment lines

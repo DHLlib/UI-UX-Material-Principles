@@ -71,5 +71,6 @@ node <skill-base>/scripts/check-system.mjs <目录或文件>
 - 反馈通道是否用错语义（弹窗干告知的活）
 - 刻度虽然封闭，但选了不合适的那一档
 - 断点虽然用了尺寸类别，但布局形态没变
+- 页头文案是否冗余、首屏是否被说明和元信息压低；这需要看渲染截图，见 `content-first.md`
 
 这几件事看 `states.md`、`feedback-channels.md`、`adaptive.md`。没法机械判定，靠上面的原则判断。
