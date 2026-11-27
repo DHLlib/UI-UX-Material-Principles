@@ -1,0 +1,241 @@
+/* ============================================================
+   tokens.skeleton.css —— 三层 token 骨架
+   用法：抄进项目 → 把 L1 的值换成品牌值 → 把组件改成引用 L2。
+
+   分层（引用只能向下走一层）：
+     L1 原始值  raw-*     纯数值，无语义，只给 L2 用
+     L2 语义    color-* / space-* / text-* / radius-* / dur-* / ease-*
+     L3 组件    在组件自己的文件里定义，形如 --btn-bg: var(--color-primary)
+
+   下面的颜色值是用官方算法对种子 #6750a4 生成的实测结果，
+   换品牌色时**不要手改**，跑：
+     npx tsx scripts/gen-palette.mjs "#你的品牌色" --raw
+   手算的偏差有多少，见 references/deep/palette-math.md
+   ============================================================ */
+
+/* ---------- L1：原始值（由生成器产出） ---------- */
+:root {
+  /* 主色阶梯（HCT 固定色相，tone = 感知明度 0–100） */
+  --raw-primary-10: #201047;
+  --raw-primary-20: #36275d;
+  --raw-primary-30: #4d3d75;
+  --raw-primary-40: #65558f;
+  --raw-primary-80: #cfbdfe;
+  --raw-primary-90: #e9ddff;
+  --raw-primary-100: #ffffff;
+
+  /* 次要／第三色板：secondary 保持主色相、降低色度；tertiary 旋转色相形成对照。
+     它们是并行的语义色，不是固定的“次级／三级按钮”样式。 */
+  --raw-secondary-10: #1e192b;
+  --raw-secondary-20: #332d41;
+  --raw-secondary-30: #4a4458;
+  --raw-secondary-40: #625b71;
+  --raw-secondary-80: #cbc2db;
+  --raw-secondary-90: #e8def8;
+
+  --raw-tertiary-10: #31101d;
+  --raw-tertiary-20: #4a2532;
+  --raw-tertiary-30: #633b48;
+  --raw-tertiary-40: #7e5260;
+  --raw-tertiary-80: #efb8c8;
+  --raw-tertiary-90: #ffd9e3;
+
+  /* 中性阶梯：带极低色度，所以不是死灰 */
+  --raw-neutral-4: #0f0d13;
+  --raw-neutral-6: #141218;
+  --raw-neutral-10: #1d1b20;
+  --raw-neutral-12: #211f24;
+  --raw-neutral-17: #2b292f;
+  --raw-neutral-20: #322f35;
+  --raw-neutral-22: #36343a;
+  --raw-neutral-90: #e6e0e9;
+  --raw-neutral-92: #ece6ee;
+  --raw-neutral-94: #f2ecf4;
+  --raw-neutral-95: #f5eff7;
+  --raw-neutral-96: #f8f2fa;
+  --raw-neutral-98: #fdf7ff;
+  --raw-neutral-100: #ffffff;
+
+  /* 中性变体：文字次级色和描边用它，比 neutral 略有色相 */
+  --raw-nv-30: #49454e;
+  --raw-nv-50: #7a757f;
+  --raw-nv-60: #948f99;
+  --raw-nv-80: #cac4cf;
+
+  /* 语义固定：不随品牌变 */
+  --raw-error-30: #93000a;
+  --raw-error-40: #ba1a1a;
+  --raw-error-80: #ffb4ab;
+  --raw-error-90: #ffdad6;
+  --raw-error-20: #690005;
+
+  --raw-space-1: 4px;
+  --raw-space-2: 8px;
+  --raw-space-3: 12px;
+  --raw-space-4: 16px;
+  --raw-space-6: 24px;
+  --raw-space-8: 32px;
+  --raw-space-12: 48px;
+  --raw-space-16: 64px;
+}
+
+/* ---------- L2：语义层（组件只能引用这一层） ---------- */
+:root {
+  /* 强调 */
+  --color-primary: var(--raw-primary-40);
+  --color-on-primary: var(--raw-primary-100);
+  --color-primary-container: var(--raw-primary-90);
+  --color-on-primary-container: var(--raw-primary-30);
+  /* 状态层：向 on-primary 混合，亮/暗色都自动成立 */
+  --color-primary-hover: color-mix(in srgb, var(--color-primary) 92%, var(--color-on-primary));
+  --color-primary-pressed: color-mix(in srgb, var(--color-primary) 88%, var(--color-on-primary));
+  --color-primary-disabled: var(--raw-neutral-90);
+  --color-on-primary-disabled: var(--raw-nv-50);
+
+  /* 并行语义色（按需启用）：辅助信息用 secondary，需要另一类小焦点时用 tertiary。
+     不用的项目可整组删除；启用后全站保持同一种分工。
+     不要把 primary + secondary + tertiary 三个实心按钮当成强调级递减。 */
+  --color-secondary: var(--raw-secondary-40);
+  --color-on-secondary: var(--raw-primary-100);
+  --color-secondary-container: var(--raw-secondary-90);
+  --color-on-secondary-container: var(--raw-secondary-30);
+  --color-tertiary: var(--raw-tertiary-40);
+  --color-on-tertiary: var(--raw-primary-100);
+  --color-tertiary-container: var(--raw-tertiary-90);
+  --color-on-tertiary-container: var(--raw-tertiary-30);
+
+  /* 语义 */
+  --color-error: var(--raw-error-40);
+  --color-on-error: var(--raw-primary-100);
+  --color-error-container: var(--raw-error-90);
+  --color-on-error-container: var(--raw-error-30);
+
+  /* 表面与层级：主轴 = 这一组 */
+  --color-surface: var(--raw-neutral-98);
+  --color-on-surface: var(--raw-neutral-10);
+  --color-on-surface-variant: var(--raw-nv-30);
+  --color-surface-container-lowest: var(--raw-neutral-100);
+  --color-surface-container-low: var(--raw-neutral-96);
+  --color-surface-container: var(--raw-neutral-94);
+  --color-surface-container-high: var(--raw-neutral-92);
+  --color-surface-container-highest: var(--raw-neutral-90);
+  --color-surface-disabled: var(--raw-neutral-94);
+
+  /* 描边：只给输入控件与分隔线 */
+  --color-outline: var(--raw-nv-50);
+  --color-outline-variant: var(--raw-nv-80);
+
+  /* 反色容器（提示条这类） */
+  --color-inverse-surface: var(--raw-neutral-20);
+  --color-inverse-on-surface: var(--raw-neutral-95);
+
+  /* 间距刻度：封闭集合 [项目约定] */
+  --space-xs: var(--raw-space-1);   /* 4  相邻 */
+  --space-sm: var(--raw-space-2);   /* 8  组内 */
+  --space-md: var(--raw-space-3);   /* 12 组内 */
+  --space-lg: var(--raw-space-4);   /* 16 组内上限 */
+  --space-xl: var(--raw-space-6);   /* 24 组间 */
+  --space-2xl: var(--raw-space-8);  /* 32 组间 */
+  --space-3xl: var(--raw-space-12); /* 48 区块 */
+  --space-4xl: var(--raw-space-16); /* 64 区块 */
+
+  /* 字号：7 档。字号与行高分两个变量，用的时候成对取：
+       font-size: var(--text-body); line-height: var(--text-body-line); */
+  --text-label: 12px;      --text-label-line: 16px;
+  --text-caption: 14px;    --text-caption-line: 20px;
+  --text-body: 16px;       --text-body-line: 24px;
+  --text-title: 20px;      --text-title-line: 28px;
+  --text-headline: 24px;   --text-headline-line: 32px;
+  --text-display: 32px;    --text-display-line: 40px;
+  --text-hero: 40px;       --text-hero-line: 48px;
+
+  /* 字重：只有三档 */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-bold: 700;
+
+  /* 圆角：语义梯度 */
+  --radius-none: 0;
+  --radius-xs: 4px;    /* 输入框、小控件 */
+  --radius-sm: 8px;    /* 按钮、标签 */
+  --radius-md: 12px;   /* 卡片 */
+  --radius-lg: 16px;   /* 容器、对话框 */
+  --radius-full: 999px; /* 胶囊：切换项 */
+
+  /* 高度：只给浮层 */
+  --elevation-0: none;
+  --elevation-1: 0 1px 2px rgb(0 0 0 / 0.08);
+  --elevation-2: 0 1px 3px rgb(0 0 0 / 0.12), 0 4px 8px rgb(0 0 0 / 0.08);
+  --elevation-3: 0 4px 8px rgb(0 0 0 / 0.12), 0 8px 16px rgb(0 0 0 / 0.12);
+  --elevation-4: 0 8px 16px rgb(0 0 0 / 0.16), 0 16px 32px rgb(0 0 0 / 0.16);
+
+  /* 动效 */
+  --dur-short: 120ms;
+  --dur-medium: 240ms;
+  --dur-long: 400ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-decelerate: cubic-bezier(0, 0, 0, 1);
+  --ease-accelerate: cubic-bezier(0.3, 0, 1, 1);
+
+  /* 尺寸类别断点（只在媒体查询里用，别拿来写组件内部值） */
+  --bp-medium: 600px;
+  --bp-expanded: 840px;
+  --bp-large: 1200px;
+
+  /* 触摸目标 */
+  --target-min: 44px;   /* 指针环境 */
+  --target-touch: 48px; /* 触摸环境 */
+}
+
+/* ---------- 暗色：重新映射角色，不是反相 ---------- */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-primary: var(--raw-primary-80);
+    --color-on-primary: var(--raw-primary-20);
+    --color-primary-container: var(--raw-primary-30);
+    --color-on-primary-container: var(--raw-primary-90);
+
+    --color-secondary: var(--raw-secondary-80);
+    --color-on-secondary: var(--raw-secondary-20);
+    --color-secondary-container: var(--raw-secondary-30);
+    --color-on-secondary-container: var(--raw-secondary-90);
+    --color-tertiary: var(--raw-tertiary-80);
+    --color-on-tertiary: var(--raw-tertiary-20);
+    --color-tertiary-container: var(--raw-tertiary-30);
+    --color-on-tertiary-container: var(--raw-tertiary-90);
+
+    --color-error: var(--raw-error-80);
+    --color-on-error: var(--raw-error-20);
+    --color-error-container: var(--raw-error-30);
+    --color-on-error-container: var(--raw-error-90);
+
+    --color-surface: var(--raw-neutral-6);
+    --color-on-surface: var(--raw-neutral-90);
+    --color-on-surface-variant: var(--raw-nv-80);
+    --color-surface-container-lowest: var(--raw-neutral-4);
+    --color-surface-container-low: var(--raw-neutral-10);
+    --color-surface-container: var(--raw-neutral-12);
+    --color-surface-container-high: var(--raw-neutral-17);
+    --color-surface-container-highest: var(--raw-neutral-22);
+
+    --color-outline: var(--raw-nv-60);
+    --color-outline-variant: var(--raw-nv-30);
+
+    --color-inverse-surface: var(--raw-neutral-90);
+    --color-inverse-on-surface: var(--raw-neutral-20);
+  }
+}
+
+/* ---------- 触屏没有 hover ---------- */
+@media (hover: hover) and (pointer: fine) {
+  /* 组件自己的 hover 规则放这里，或者用这个媒体查询包住组件里的 :hover */
+}
+
+/* ---------- 动效降级 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-short: 60ms;
+    --dur-medium: 100ms;
+    --dur-long: 100ms;
+  }
+}
