@@ -1,0 +1,33 @@
+/* 故意的错例，用来验证体检器能抓到问题 */
+.card {
+  background: #fef7ff;
+  padding: 22px;
+  border-radius: 10px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  background: #f5edff;
+}
+
+.btn {
+  height: 28px;
+  font-size: 15px;
+  outline: none;
+  margin-top: 13px;
+}
+
+.btn:disabled {
+  color: #cccccc;
+}
+
+.layout {
+  gap: 18px;
+  z-index: 777;
+  border-radius: 14px;
+}
+
+.icon-btn .icon {
+  width: 24px;
+}
